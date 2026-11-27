@@ -1,0 +1,26 @@
+title: DCD Consulting Blog
+description: Notes on software engineering, Java persistence, integration and the software supply chain, from Doug Clarke.
+url: https://blog.dcdconsulting.ca
+baseurl: ""
+lang: en-CA
+timezone: America/Toronto
+author:
+  name: Doug Clarke
+  url: https://www.dcdconsulting.ca/
+main_site: https://www.dcdconsulting.ca/
+booking_url: https://calendar.app.google/PaB36wrHRScDN1oe6
+linkedin: https://www.linkedin.com/in/dougclarke
+old_blog: https://java-persistence.blogspot.com/
+permalink: /:year/:month/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="post-body">
+    {{ content }}
+  </div>
+  <aside class="cta">
+    <p><strong>Working on something like this?</strong> DCD Consulting helps teams with integration, modernization and software supply chain work.</p>
+    <a class="button" href="{{ site.booking_url }}">Book a 30-minute call</a>
+  </aside>
+</article>

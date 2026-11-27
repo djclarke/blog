@@ -1,0 +1,21 @@
+---
+layout: default
+title: Posts
+---
+<section class="intro">
+  <h1>Dependable code, delivered.</h1>
+  <p>Notes on software engineering from Doug Clarke: system integration and modernization, Java persistence, AI-assisted development, and the software supply chain.</p>
+</section>
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">The first posts are on their way. Until then, the <a href="{{ site.old_blog }}">2007 to 2012 Java persistence archive</a> is still online.</p>
+{% endif %}
