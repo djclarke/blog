@@ -1,0 +1,66 @@
+---
+title: "EclipseLink MCP: giving AI agents an object model instead of a SQL connection"
+description: "An early proof of concept that turns an existing relational database into an MCP server through EclipseLink mappings, with no code to write. I'd like feedback on the approach."
+tags: [mcp, eclipselink, ai, java-persistence]
+---
+
+Most of the MCP servers I've seen for relational databases do roughly the same thing: they hand the model a JDBC connection and a `run_sql` tool. That's quick to build and it demos well. It's also where my discomfort starts.
+
+- **Safety.** The agent can run any query the credentials allow. The guard rails live in the prompt, and prompts are not access control.
+- **Grounding.** A list of tables and columns says very little about what the data means. Names like `CUST_ACCT_XREF` don't explain themselves, and the model has to guess the joins.
+- **Scope.** It's hard to say "this caller can see these entities, these rows and these fields" when the interface is raw SQL.
+
+These are the same problems object-relational mapping has worked on for a long time. So I've been building a proof of concept to see how far that idea carries: [EclipseLink MCP](https://github.com/djclarke/EclipseLink-MCP).
+
+## The idea
+
+EclipseLink MCP is a factory for MCP servers rather than one server. You point it at an existing database, select the tables you care about, and it generates a server definition: a mapped model of dynamic entities (no entity classes to write or compile), named reports and queries, and tool settings. A single generic runtime reads that definition and serves MCP.
+
+The agent then works with entities and relationships, not tables:
+
+- `list_entities` and `describe_entity` show the model, with descriptions, keys and relationships.
+- `find_entity` and `query_entities` read data with structured filters, select paths, sorting and paging. There is no free-form SQL.
+- Named reports (built on EclipseLink `ReportQuery`) and named queries cover the questions a deployment expects, with parameters and paging only.
+- Writes are off by default. When a definition turns them on, they are named operations such as "create an order with its lines", and they require optimistic locking.
+
+The persistence layer does the work it already knows how to do: related data is loaded with batch reads, one statement per relationship level per page, rather than N+1 lazy loads, and each call writes an audit line.
+
+## Why EclipseLink
+
+I spent many years on EclipseLink, so I'll admit some bias. But the fit is real:
+
+- **One model, two bindings.** JPA maps the database, and MOXy can map the same entities to JSON, XML and JSON Schema for tool inputs and outputs.
+- **Access enforced below the prompt.** Features like additional criteria, multitenancy and fetch groups apply at the descriptor level, so a row filter also covers relationship traversal. That is where I want the role-based security model to live.
+- **Better context for the model.** Keys, constraints and relationships give an agent much more to reason with than a table list.
+
+## How you build a server
+
+The part I've found most interesting is the design-time loop. The `init` command reads JDBC metadata for the tables you select (it never scans the whole database unless you ask) and writes a starter definition. The `edit` command makes validated changes: rename an entity, drop a column, remove a relationship, add a description. The `call` command shows exactly what a tool returns.
+
+There's also a Claude skill that walks through that loop with you: picking tables, running `init`, simplifying the model, then adding named queries and reports. In practice, shaping a usable server over a sample schema takes a conversation rather than a coding project.
+
+Credentials stay out of the definition. It refers to an environment variable or a mounted secret file, and a literal password fails validation.
+
+## Where it stands
+
+This is a POC. It runs over stdio with Claude Desktop and Claude Code, against an H2 sample database and Microsoft's AdventureWorks schema on PostgreSQL. Not done yet:
+
+- The role-based security model (per-caller row filters, field visibility and tools). For now, one database account per server, so one server per trust boundary.
+- Streamable HTTP with OAuth, so a server can be hosted and shared.
+- JSON through MOXy bindings. Today it comes straight from the mappings in a default shape.
+- Packaging as a single JAR, a desktop bundle or a container image.
+
+The [README](https://github.com/djclarke/EclipseLink-MCP#readme) has a short video and a quick start, and the [open questions](https://github.com/djclarke/EclipseLink-MCP/blob/main/docs/open-questions.md) document lists the decisions I've made and the ones I haven't.
+
+## What I'd like to hear from you
+
+I'd value feedback from people who have connected agents to real databases, and from anyone who has had to answer for what those agents were allowed to see.
+
+1. **Is a mapped model worth it over SQL?** If you've used a SQL-based MCP server, where did it break down for you: safety, accuracy, or something else?
+2. **Codeless, or embedded?** I've focused on a generated standalone server. Would you rather add MCP to an application that already has JPA entities?
+3. **Where should access rules live?** In the persistence layer, as I'm planning, or in a policy file the DBA owns, or both? And one shared account, or a database identity per caller?
+4. **Named reports versus ad hoc queries.** Today agents get named reports and a structured query tool, with no JPQL. Is that too tight for your use cases?
+5. **Writes.** Named write operations with optimistic locking, relying on the client to confirm destructive tools. What else would you need before letting an agent write to a production database?
+6. **Home.** Should this stay a standalone project, or would it make sense to propose it as an incubator under EclipseLink?
+
+You can open an issue on [GitHub](https://github.com/djclarke/EclipseLink-MCP/issues), or reach me on [LinkedIn]({{ site.linkedin }}). If you'd like to try it against your own schema and talk through what you find, [book a 30-minute call]({{ site.booking_url }}).
