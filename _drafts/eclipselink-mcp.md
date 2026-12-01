@@ -41,6 +41,18 @@ There's also a Claude skill that walks through that loop with you: picking table
 
 Credentials stay out of the definition. It refers to an environment variable or a mounted secret file, and a literal password fails validation.
 
+## What codeless gives up
+
+"No code to write" is the point, but it has real costs, and I'd rather be clear about them up front.
+
+- **Only what the mappings and definitions can express.** Tools are list, describe, find, query, named reports, named queries and named writes. If an answer needs logic that lives in application code, such as a pricing rule or a calculated status, the server doesn't have it unless you can express it as a mapping, a query or a database view.
+- **Writes bypass your application.** A named write goes through EclipseLink straight to the tables. Any validation, workflow or side effects your application performs on the same data won't run, unless they live in the database as constraints or triggers. That's a big part of why writes are off by default and limited to named operations.
+- **The schema has to carry the meaning.** Generation relies on keys, foreign keys and naming. Legacy schemas with missing foreign keys, cryptic names, overloaded columns or business data in stored procedures need hand work in the definition, and some of that is easier to do in code.
+- **No reuse of existing entities.** If you already have a JPA application with a carefully built domain model, this doesn't use it. You map the database again from the outside. Embedding in existing applications is out of scope for now.
+- **Configuration is still work.** Shaping a model, naming things well and writing good descriptions takes judgement. The skill helps, but codeless doesn't mean effortless, and a poorly shaped model grounds an agent poorly.
+
+My bet is that for a large class of "let an agent answer questions about this database" needs, these limits are acceptable. Where they aren't, I'd like to know.
+
 ## Where it stands
 
 This is a POC. It runs over stdio with Claude Desktop and Claude Code, against an H2 sample database and Microsoft's AdventureWorks schema on PostgreSQL. Not done yet:
