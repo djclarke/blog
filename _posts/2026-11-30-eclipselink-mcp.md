@@ -16,12 +16,22 @@ These are the same problems object-relational mapping has worked on for a long t
 
 EclipseLink MCP is a factory for MCP servers rather than one server. You point it at an existing database, select the tables you care about, and it generates a server definition: a mapped model of dynamic entities (no entity classes to write or compile), named reports and queries, and tool settings. A single generic runtime reads that definition and serves MCP.
 
+![Diagram: your database, EclipseLink, the MCP Java SDK and Claude Desktop, with one runtime JAR and one definition folder]({{ "/assets/img/posts/eclipselink-mcp/eclipselink-mcp-factory.webp" | relative_url }})
+
+*Stills in this post are from the [intro video](https://github.com/djclarke/EclipseLink-MCP#readme) in the README.*
+
 The agent then works with entities and relationships, not tables:
 
 - `list_entities` and `describe_entity` show the model, with descriptions, keys and relationships.
 - `find_entity` and `query_entities` read data with structured filters, select paths, sorting and paging. There is no free-form SQL.
 - Named reports (built on EclipseLink `ReportQuery`) and named queries cover the questions a deployment expects, with parameters and paging only.
 - Writes are off by default. When a definition turns them on, they are named operations such as "create an order with its lines", and they require optimistic locking.
+
+![An agent asks for open orders in the East region, calls query_open_orders, and gets typed JSON with the order, its customer and its lines]({{ "/assets/img/posts/eclipselink-mcp/eclipselink-mcp-typed-json.webp" | relative_url }})
+
+When two users touch the same order, the version check catches it, and the error tells the agent what happened and not to retry blindly:
+
+![A write conflict: order 1002 was shipped before user A's new line went in, so the server returns a CONFLICT error, nothing changes, and the agent explains why]({{ "/assets/img/posts/eclipselink-mcp/eclipselink-mcp-conflict.webp" | relative_url }})
 
 The persistence layer does the work it already knows how to do: related data is loaded with batch reads, one statement per relationship level per page, rather than N+1 lazy loads, and each call writes an audit line.
 
@@ -38,6 +48,8 @@ I spent many years on EclipseLink, so I'll admit some bias. But the fit is real:
 The part I've found most interesting is the design-time loop. The `init` command reads JDBC metadata for the tables you select (it never scans the whole database unless you ask) and writes a starter definition. The `edit` command makes validated changes: rename an entity, drop a column, remove a relationship, add a description. The `call` command shows exactly what a tool returns.
 
 There's also a Claude skill that walks through that loop with you: picking tables, running `init`, simplifying the model, then adding named queries and reports. In practice, shaping a usable server over a sample schema takes a conversation rather than a coding project.
+
+![Simplifying the model with the Claude skill: rename Orders to Order, remove Customer.orders, lock OrderLine through its order, each edit validated against the database]({{ "/assets/img/posts/eclipselink-mcp/eclipselink-mcp-shape-skill.webp" | relative_url }})
 
 Credentials stay out of the definition. It refers to an environment variable or a mounted secret file, and a literal password fails validation.
 
