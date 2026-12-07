@@ -16,4 +16,4 @@ This new blog is where I'll write about the work I do now through DCD Consulting
 - Java persistence, then and now
 - Software supply chain compliance, including SBOMs
 
-If you'd like to talk about a project, [book a 30-minute call]({{ site.booking_url }}).
+If you'd like to talk about a project, {% if site.booking_enabled %}[book a 30-minute call]({{ site.booking_url }}){% else %}[send me an email](mailto:{{ site.contact_email }}){% endif %}.

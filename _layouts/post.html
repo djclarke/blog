@@ -12,6 +12,6 @@ layout: default
   </div>
   <aside class="cta">
     <p><strong>Working on something like this?</strong> DCD Consulting helps teams with integration, modernization and software supply chain work.</p>
-    <a class="button" href="{{ site.booking_url }}">Book a 30-minute call</a>
+    {% if site.booking_enabled %}<a class="button" href="{{ site.booking_url }}">Book a 30-minute call</a>{% else %}<a class="button" href="mailto:{{ site.contact_email }}?subject=Project%20enquiry">Email to start a conversation</a>{% endif %}
   </aside>
 </article>
