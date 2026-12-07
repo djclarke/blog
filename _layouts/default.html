@@ -46,7 +46,7 @@
     <div class="wrap footer-inner">
       <p>&copy; {{ site.time | date: '%Y' }} DCD Consulting, Ottawa</p>
       <p>
-        <a href="{{ site.booking_url }}">Book a call</a> ·
+        {% if site.booking_enabled %}<a href="{{ site.booking_url }}">Book a call</a>{% else %}<a href="mailto:{{ site.contact_email }}">Email</a>{% endif %} ·
         <a href="{{ site.linkedin }}">LinkedIn</a> ·
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a> ·
         <a href="{{ site.old_blog }}">2007 to 2012 archive</a>

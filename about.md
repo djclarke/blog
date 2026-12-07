@@ -13,6 +13,6 @@ This blog covers what I'm working on now: system integration and modernization, 
 
 From 2007 to 2012 I wrote about TopLink, EclipseLink and JPA at [java-persistence.blogspot.com]({{ site.old_blog }}). Those posts are still there as an archive.
 
-Want to talk about a project? [Book a call]({{ site.booking_url }}) or find me on [LinkedIn]({{ site.linkedin }}).
+Want to talk about a project? {% if site.booking_enabled %}[Book a call]({{ site.booking_url }}){% else %}[Send me an email](mailto:{{ site.contact_email }}){% endif %} or find me on [LinkedIn]({{ site.linkedin }}).
 
 </div>

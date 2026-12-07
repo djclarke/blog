@@ -8,6 +8,9 @@ author:
   name: Doug Clarke
   url: https://www.dcdconsulting.ca/
 main_site: https://www.dcdconsulting.ca/
+contact_email: doug@dcdconsulting.ca
+# Call booking is switched off for now. Set to true to show "Book a call" links again.
+booking_enabled: false
 booking_url: https://calendar.app.google/PaB36wrHRScDN1oe6
 linkedin: https://www.linkedin.com/in/dougclarke
 old_blog: https://java-persistence.blogspot.com/

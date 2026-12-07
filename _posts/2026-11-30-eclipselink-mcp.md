@@ -87,4 +87,4 @@ I'd value feedback from people who have connected agents to real databases, and 
 5. **Writes.** Named write operations with optimistic locking, relying on the client to confirm destructive tools. What else would you need before letting an agent write to a production database?
 6. **Home.** Should this stay a standalone project, or would it make sense to propose it as an incubator under EclipseLink?
 
-You can open an issue on [GitHub](https://github.com/djclarke/EclipseLink-MCP/issues), or reach me on [LinkedIn]({{ site.linkedin }}). If you'd like to try it against your own schema and talk through what you find, [book a 30-minute call]({{ site.booking_url }}).
+You can open an issue on [GitHub](https://github.com/djclarke/EclipseLink-MCP/issues), or reach me on [LinkedIn]({{ site.linkedin }}). If you'd like to try it against your own schema and talk through what you find, {% if site.booking_enabled %}[book a 30-minute call]({{ site.booking_url }}){% else %}[send me an email](mailto:{{ site.contact_email }}){% endif %}.
