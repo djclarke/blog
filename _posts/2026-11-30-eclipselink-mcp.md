@@ -4,13 +4,15 @@ description: "An early proof of concept that turns an existing relational databa
 tags: [mcp, eclipselink, ai, java-persistence]
 ---
 
+*Update, December 2026: EclipseLink MCP has been renamed **Persidom MCP**, built on EclipseLink. The project now lives at [djclarke/Persidom-MCP](https://github.com/djclarke/Persidom-MCP), with documentation at [djclarke.github.io/Persidom-MCP](https://djclarke.github.io/Persidom-MCP/). The post below uses the original name.*
+
 Most of the MCP servers I've seen for relational databases do roughly the same thing: they hand the model a JDBC connection and a `run_sql` tool. That's quick to build and it demos well. It's also where my discomfort starts.
 
 - **Safety.** The agent can run any query the credentials allow. The guard rails live in the prompt, and prompts are not access control.
 - **Grounding.** A list of tables and columns says very little about what the data means. Names like `CUST_ACCT_XREF` don't explain themselves, and the model has to guess the joins.
 - **Scope.** It's hard to say "this caller can see these entities, these rows and these fields" when the interface is raw SQL.
 
-These are the same problems object-relational mapping has worked on for a long time. So I've been building a proof of concept to see how far that idea carries: [EclipseLink MCP](https://github.com/djclarke/EclipseLink-MCP).
+These are the same problems object-relational mapping has worked on for a long time. So I've been building a proof of concept to see how far that idea carries: [EclipseLink MCP](https://github.com/djclarke/Persidom-MCP).
 
 ## The idea
 
@@ -18,7 +20,7 @@ EclipseLink MCP is a factory for MCP servers rather than one server. You point i
 
 ![Diagram: your database, EclipseLink, the MCP Java SDK and Claude Desktop, with one runtime JAR and one definition folder]({{ "/assets/img/posts/eclipselink-mcp/eclipselink-mcp-factory.webp" | relative_url }})
 
-*Stills in this post are from the [intro video](https://github.com/djclarke/EclipseLink-MCP#readme) in the README.*
+*Stills in this post are from the [intro video](https://github.com/djclarke/Persidom-MCP#readme) in the README.*
 
 The agent then works with entities and relationships, not tables:
 
@@ -74,7 +76,7 @@ This is a POC. It runs over stdio with Claude Desktop and Claude Code, against a
 - JSON through MOXy bindings. Today it comes straight from the mappings in a default shape.
 - Packaging as a single JAR, a desktop bundle or a container image.
 
-The [README](https://github.com/djclarke/EclipseLink-MCP#readme) has a short video and a quick start, and the [open questions](https://github.com/djclarke/EclipseLink-MCP/blob/main/docs/open-questions.md) document lists the decisions I've made and the ones I haven't.
+The [README](https://github.com/djclarke/Persidom-MCP#readme) has a short video and a quick start, and the [open questions](https://github.com/djclarke/Persidom-MCP/blob/main/design/open-questions.md) document lists the decisions I've made and the ones I haven't.
 
 ## What I'd like to hear from you
 
@@ -87,4 +89,4 @@ I'd value feedback from people who have connected agents to real databases, and 
 5. **Writes.** Named write operations with optimistic locking, relying on the client to confirm destructive tools. What else would you need before letting an agent write to a production database?
 6. **Home.** Should this stay a standalone project, or would it make sense to propose it as an incubator under EclipseLink?
 
-You can open an issue on [GitHub](https://github.com/djclarke/EclipseLink-MCP/issues), or reach me on [LinkedIn]({{ site.linkedin }}). If you'd like to try it against your own schema and talk through what you find, {% if site.booking_enabled %}[book a 30-minute call]({{ site.booking_url }}){% else %}[send me an email](mailto:{{ site.contact_email }}){% endif %}.
+You can open an issue on [GitHub](https://github.com/djclarke/Persidom-MCP/issues), or reach me on [LinkedIn]({{ site.linkedin }}). If you'd like to try it against your own schema and talk through what you find, {% if site.booking_enabled %}[book a 30-minute call]({{ site.booking_url }}){% else %}[send me an email](mailto:{{ site.contact_email }}){% endif %}.
