@@ -2,11 +2,14 @@
 title: "Introducing Persidom MCP 0.1.0"
 description: "Persidom MCP 0.1.0 is out: an open-source MCP server that lets AI agents work with your relational data through a real domain model, not raw SQL."
 tags: [mcp, persidom, eclipselink, ai, java-persistence]
+image: /assets/img/posts/persidom-mcp/persidom-mcp-og.png
 ---
 
 Persidom MCP 0.1.0 is out: an open-source MCP server that lets AI agents work with your relational data through a real domain model, not raw SQL.
 
 Point it at a database and its persistence mapping, and an agent can list your entities, explore how they relate, run queries and reports, and make the changes you allow. Customers, orders and products show up as things the agent can reason about, with the relationships and rules that already live in your mapping.
+
+![An AI agent talks MCP to Persidom MCP, which presents a persistent domain of Customer, Order, OrderLine and Product. It is read-only by default, writes are opt-in, and tenancy comes from the server. Persidom MCP alone sends SQL to your database.]({{ "/assets/img/posts/persidom-mcp/persidom-mcp-overview.webp" | relative_url }})
 
 The name comes from *persistent domain*, after the Jakarta Persistence definition of an entity as “a lightweight persistent domain object.” That’s pretty much the whole idea.
 
