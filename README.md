@@ -33,7 +33,6 @@ Then open http://localhost:4000.
 
 ## Setup notes
 
-- `sitemap-www.xml` lists the pages of www.dcdconsulting.ca, because Google Sites can't serve a sitemap. Update it when a page there is added or removed.
 - Custom domain: `CNAME` file holds `blog.dcdconsulting.ca`. DNS at Rebel: CNAME `blog` -> `djclarke.github.io`.
 - HTTPS certificate is issued by Let's Encrypt, which the domain's CAA records allow.
 - Branding: navy `#1F3864`, teal `#1A9E8F`, Inter. Logos in `assets/img/`.
