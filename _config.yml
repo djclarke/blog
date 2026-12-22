@@ -14,6 +14,12 @@ booking_enabled: false
 booking_url: https://calendar.app.google/PaB36wrHRScDN1oe6
 linkedin: https://www.linkedin.com/in/dougclarke
 old_blog: https://java-persistence.blogspot.com/
+# Profile links for the structured data on the home and about pages
+social:
+  name: Doug Clarke
+  links:
+    - https://www.linkedin.com/in/dougclarke
+    - https://github.com/djclarke
 permalink: /:year/:month/:title/
 markdown: kramdown
 kramdown:
