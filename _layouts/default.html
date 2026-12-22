@@ -46,6 +46,10 @@
     <div class="wrap footer-inner">
       <p>&copy; {{ site.time | date: '%Y' }} DCD Consulting, Ottawa</p>
       <p>
+        <a href="{{ site.main_site }}services/engineering">Engineering services</a> ·
+        <a href="{{ site.main_site }}services/ai-enablement">AI enablement</a>
+      </p>
+      <p>
         {% if site.booking_enabled %}<a href="{{ site.booking_url }}">Book a call</a>{% else %}<a href="mailto:{{ site.contact_email }}">Email</a>{% endif %} ·
         <a href="{{ site.linkedin }}">LinkedIn</a> ·
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a> ·

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages of www.dcdconsulting.ca. Google Sites cannot serve its own sitemap, so it is hosted here and
+     submitted in Search Console, where one domain property covers both hosts. Update it when a page is added or removed. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.dcdconsulting.ca/</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/engineering</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/ai-enablement</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/ai-enablement/ai-readiness-and-risk-review</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/ai-enablement/secure-integration-sprint</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/ai-enablement/ai-governance-pack</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/ai-enablement/advisory-retainer</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/services/ai-enablement/funding-and-programs</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/open-source</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/about</loc></url>
+  <url><loc>https://www.dcdconsulting.ca/contact</loc></url>
+</urlset>
