@@ -63,7 +63,7 @@ I'd suggest the same test for anyone building one of these. Turn the view off. I
 
 ## Where it stands
 
-We've tried it in Claude Desktop on a Mac, and it worked there with the Chinook sample. We haven't tried ChatGPT, VS Code, Cursor or goose yet, and given the reports above, I expect a surprise or two. If you try one, please [tell me what you see](https://github.com/djclarke/Persidom-MCP/issues).
+We've tried it in Claude Desktop on a Mac and in the ChatGPT app, and it works in both. We haven't tried VS Code, Cursor or goose yet, and I wouldn't be surprised by a rough edge or two. If you try one, please [tell me what you see](https://github.com/djclarke/Persidom-MCP/issues).
 
 There's also more to do. A view of a single record, a timeline of its history, and a form for making changes are on the [roadmap](https://github.com/djclarke/Persidom-MCP/blob/main/design/roadmap.md#interactive-results-mcp-apps). The form is the one I'm most careful about. When two people change the same order, it should show both versions and let a person decide.
 
