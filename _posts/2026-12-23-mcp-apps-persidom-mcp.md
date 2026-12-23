@@ -1,6 +1,7 @@
 ---
 title: "The most useful MCP App might be a table"
 description: "MCP Apps let a tool show an interactive view inside the conversation. The hype was about app stores. For business data, a good table and an honest chart go a long way."
+date: 2026-12-23 07:30:00 -0500
 tags: [mcp, persidom, mcp-apps, ai]
 image: /assets/img/posts/persidom-mcp/interactive-results-og.png
 ---
