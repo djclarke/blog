@@ -93,6 +93,8 @@ pre { background: var(--code-bg); border: 1px solid var(--border); border-radius
 .footer-inner { padding-top: 22px; padding-bottom: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .footer-inner p { margin: 0; }
 .site-footer a { color: #FFFFFF; }
+/* Room for the chat's button, which covers the corner. The chat's own styles come with it. */
+.has-chat .site-footer { padding-bottom: 76px; }
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
