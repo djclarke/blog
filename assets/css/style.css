@@ -49,6 +49,9 @@ h3 { font-size: 1.15rem; font-weight: 600; margin: 1.8rem 0 .5rem; }
   .brand .logo-dark { display: block; }
 }
 .brand-sub { font-weight: 600; color: var(--teal); font-size: 1rem; border-left: 2px solid var(--border); padding-left: 10px; }
+/* Brings back the chat after a visitor hides it. The chat puts its icon here. */
+.chat-menu { margin-left: auto; color: var(--heading); } /* left of the menu, so the menu doesn't move */
+.chat-menu[hidden] { display: none; }
 .nav { display: flex; gap: 18px; font-size: .95rem; font-weight: 500; }
 .nav a { color: var(--heading); text-decoration: none; }
 .nav a:hover { color: var(--teal); }
