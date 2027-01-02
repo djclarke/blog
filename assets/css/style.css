@@ -96,6 +96,8 @@ pre { background: var(--code-bg); border: 1px solid var(--border); border-radius
 .footer-inner { padding-top: 22px; padding-bottom: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .footer-inner p { margin: 0; }
 .site-footer a { color: #FFFFFF; }
+.site-footer button { font: inherit; color: #FFFFFF; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.site-footer button:not([hidden])::before { content: "· "; color: #D5DCE8; display: inline-block; white-space: pre; }
 /* Room for the chat's button, which covers the corner. The chat's own styles come with it. */
 .has-chat .site-footer { padding-bottom: 76px; }
 
