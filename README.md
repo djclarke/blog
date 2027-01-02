@@ -36,4 +36,4 @@ Then open http://localhost:4000.
 - Custom domain: `CNAME` file holds `blog.dcdconsulting.ca`. DNS at Rebel: CNAME `blog` -> `djclarke.github.io`.
 - HTTPS certificate is issued by Let's Encrypt, which the domain's CAA records allow.
 - Branding: navy `#1F3864`, teal `#1A9E8F`, Inter. Logos in `assets/img/`.
-- Analytics: the cookie banner and Google Tag Manager come from the main site's `assets/js/consent.js` (repository `djclarke/dcd-website`). Google Analytics runs only after a visitor accepts.
+- Analytics: the cookie banner and Google Tag Manager come from the main site's `assets/js/consent.js` (repository `djclarke/dcd-website`). Google Analytics runs only after a visitor accepts. Cloudflare Web Analytics (snippet in `_layouts/default.html`) counts page views for every visitor, without cookies; its numbers are in the Cloudflare account under Web analytics, `blog.dcdconsulting.ca`.
