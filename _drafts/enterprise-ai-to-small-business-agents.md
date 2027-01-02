@@ -4,7 +4,7 @@ description: "At Oracle, AI arrived with security, legal and compliance teams ar
 tags: [ai, agents, small-business, build-vs-buy]
 ---
 
-Until last September I worked at Oracle. Now I build AI agents for small businesses. The models are much the same. Almost everything around them is different.
+Until last September I worked at Oracle. Now I run my own consulting business, and one of the things I work on is AI agents for small business. The models are much the same. Almost everything around them is different.
 
 ## What a big company does for you
 
@@ -39,7 +39,7 @@ The assistant on this site is an example. It answers questions from what's publi
 
 - **Give it only the access it needs.** The assistant works from public pages. The name and email address you enter to book aren't sent to the model.
 - **Let code enforce the rules.** A prompt can ask a model to behave. Booking a meeting or sending an email goes through ordinary code that checks first.
-- **Test the conversations.** I run 60 test conversations against the real model when its instructions change. Most of them try to push it off its rules.
+- **Test the conversations.** I run 60 test conversations against the real model when its instructions change. Many of them try to push it off its rules.
 - **Cap the spending.** A public chat can be abused, and a small business shouldn't learn that from an invoice.
 - **Say that it's automated.** People should know when they're talking to software, and how to reach a person.
 
@@ -87,7 +87,7 @@ It also helps to build less. Each piece you can buy is a piece somebody else mai
 
 ## Why I like this work
 
-I started as a consultant, going into companies I didn't know, learning how their systems worked and leaving them with something their own people could carry on with. Building for small business feels closer to that than to running a service across a very large company. You talk to the person who has the problem, and you can see whether you fixed it.
+Early in my career I was a consultant, going into companies I didn't know, learning how their systems worked and leaving them with something their own people could carry on with. Building for small business feels closer to that than to running a service across a very large company. You talk to the person who has the problem, and you can see whether you fixed it.
 
 The care that large companies put into AI shouldn't be reserved for companies with a legal department. Most of it comes down to a few good decisions made early, and a small business can make those in an afternoon.
 
